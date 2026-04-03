@@ -19,7 +19,7 @@ A pixel-faithful conversion of the Elementum Figma design into a responsive Reac
 ## Run with Docker
 
 ```bash
-git clone <>
+git clone <https://github.com/anmolkaur-hub/Elementum.git>
 cd elementum
 docker compose up --build
 ```
