@@ -1,0 +1,210 @@
+.newsletter {
+  background: var(--clr-bg-mint);
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(60px, 10vw, 100px) clamp(24px, 6vw, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Decorative */
+.newsletter__deco {
+  position: absolute;
+  pointer-events: none;
+}
+
+.newsletter__deco--square {
+  width: clamp(60px, 8vw, 100px);
+  height: clamp(60px, 8vw, 100px);
+  border: 3px solid #b5a000;
+  background: #ffe066;
+  border-radius: 8px;
+  right: clamp(40px, 8vw, 120px);
+  top: clamp(20px, 5vw, 50px);
+  transform: rotate(15deg);
+  animation: float 5s ease-in-out infinite;
+}
+
+.newsletter__deco--arrow {
+  width: 70px;
+  height: 60px;
+  right: clamp(100px, 14vw, 200px);
+  top: 40%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 60' fill='none'%3E%3Cpath d='M5 55 Q30 5 65 20' stroke='%230a0a0a' stroke-width='2' fill='none' stroke-dasharray='4 3'/%3E%3Cpolygon points='60,12 68,24 52,22' fill='%230a0a0a'/%3E%3C/svg%3E") no-repeat center/contain;
+  opacity: 0.6;
+}
+
+.newsletter__content {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+}
+
+.newsletter__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.newsletter__sub {
+  color: var(--clr-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+.newsletter__form {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.newsletter__input {
+  padding: 12px 20px;
+  border: 1.5px solid var(--clr-black);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  background: transparent;
+  min-width: 220px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.newsletter__input:focus {
+  border-color: #555;
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+}
+
+.newsletter__btn {
+  padding: 12px 28px;
+  background: var(--clr-black);
+  color: var(--clr-white);
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.newsletter__btn:hover {
+  background: #333;
+  transform: translateY(-1px);
+}
+
+.newsletter__success {
+  background: rgba(0,0,0,0.08);
+  border-radius: var(--radius-full);
+  padding: 12px 28px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+.footer {
+  background: var(--clr-white);
+  border-top: 1px solid var(--clr-border);
+}
+
+.footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 64px) clamp(24px, 6vw, 80px);
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+}
+
+.footer__logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+}
+
+.footer__address,
+.footer__phone,
+.footer__email {
+  font-size: 0.8rem;
+  color: var(--clr-text-muted);
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.footer__email {
+  display: block;
+  margin-top: 4px;
+  transition: color 0.2s;
+}
+
+.footer__email:hover {
+  color: var(--clr-black);
+}
+
+.footer__heading {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: var(--clr-black);
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__link {
+  font-size: 0.825rem;
+  color: var(--clr-text-muted);
+  transition: color 0.2s, padding-left 0.2s;
+}
+
+.footer__link:hover {
+  color: var(--clr-black);
+  padding-left: 4px;
+}
+
+.footer__bottom {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 16px clamp(24px, 6vw, 80px);
+  border-top: 1px solid var(--clr-border);
+  font-size: 0.75rem;
+  color: var(--clr-text-muted);
+}
+
+@media (max-width: 900px) {
+  .footer__inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 500px) {
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .newsletter__deco--square,
+  .newsletter__deco--arrow {
+    display: none;
+  }
+}
